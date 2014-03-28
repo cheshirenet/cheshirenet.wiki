@@ -1,5 +1,8 @@
 The network without a medium is like a smile without a cat
 
+CheshireNet is an attempt to create information distribution network which would be able to withstand any
+natural disaster such as flood, fire, infrastructure collapse, nuclear war or oppressive government.
+
 Ideas and opinions
 ------------------
 * [[CheshireNet Manifest]]
