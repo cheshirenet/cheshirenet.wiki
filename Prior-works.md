@@ -12,7 +12,7 @@ Usenet
 Fidonet
 -------
 * [[Comparation of Fido|Net vc NetNews]]
-* []Areafix]] - automated subscriptoin robot
+* [[Areafix]] - automated subscriptoin robot
 
 FreeNet
 -------
