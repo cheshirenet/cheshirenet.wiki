@@ -1,7 +1,13 @@
 The network without a medium is like a smile without a cat
 
+Ideas and opinions
+------------------
 * [[CheshireNet Manifest]]
 * [[Prior works]]
+* [[Brain Storm]] - various ideas which was expressed during discussion, but we are not sure if we are going to implement them in the core system
+
+Specifications to be implemented
+--------------------------------
 * [[Protocol definition]]
 * Software architecture
   * [[Unix]]
