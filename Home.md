@@ -7,7 +7,9 @@ Ideas and opinions
 ------------------
 * [[CheshireNet Manifest]]
 * [[Prior works]]
-* [[Brain Storm]] - various ideas which was expressed during discussion, but we are not sure if we are going to implement them in the core system
+* [[Brain Storm]] - various ideas which was expressed during discussion,
+* but we are not sure if we are going to implement them in the core
+  system. From the old wiki on wiki.wagner.pp.ru. In Russian
 
 Specifications to be implemented
 --------------------------------
