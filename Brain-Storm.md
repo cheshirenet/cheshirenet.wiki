@@ -1,7 +1,9 @@
+
+
 Проект CheshireNet
 ==================
 
-[[!toc levels=2]]
+[[Дискуссия|Brain Storm discussion]]
 
 Задачи проекта
 --------------
