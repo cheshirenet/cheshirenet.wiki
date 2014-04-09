@@ -11,7 +11,8 @@ Ideas and opinions
 
 Specifications to be implemented
 --------------------------------
-* [[Protocol definition]]
+* [[Model]] (in Russian)
+* [[Protocol definition]] 
 * Software architecture
   * [[Unix]]
   * [[Android]]
