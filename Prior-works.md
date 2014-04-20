@@ -26,6 +26,7 @@ P2P Protocols
 -------------
 * [[BitTorrent]]
 * [[Peer discovery via DHT]]
+* [[Twister]]
 
 Distributed VCS
 ---------------
