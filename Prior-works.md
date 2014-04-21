@@ -27,9 +27,11 @@ P2P Protocols
 * [[BitTorrent]]
 * [[Peer discovery via DHT]]
 * [[Twister]]
+* [[RetroShare]]
 
 Distributed VCS
 ---------------
 * [[Why Cheshire Net cannot be build over distributed VCS]]
+
 
 
