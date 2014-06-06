@@ -29,6 +29,7 @@ P2P Protocols
 * [[libswift]]
 * [[Twister]]
 * [[RetroShare]]
+* [[SAFE]]
 
 Distributed VCS
 ---------------
