@@ -1,4 +1,4 @@
-SAFE is developed by Scotland company [[MindSafe|http://maindsafe.net]]
+SAFE is developed by Scotland company [[MaidSafe|http://maidsafe.net]]
 
 See also [[interview|http://www.businessinsider.com/these-guys-are-creating-a-new-internet-2014-5]] of one of founders.
 
