@@ -9,10 +9,10 @@ its private key.
 select articles it is interested in.
 4. Second host sends its block of filters.
 5. Second host begins to send document identifiers of the articles it
-has, starting with newest one. Each message identifier is associated
+has, starting with highest rank. Each message identifier is associated
 with relatively short (32-bit) article number
 6. First host sends back numbers of articles it is interested in. It
-also can send its own document offers starting with news
+also can send its own document offers starting with highest rank.
 7. Second host sends entire articles. On this stage of the connection
 each host can send three types of protocol messages: 
 1.1 document offer
@@ -50,16 +50,24 @@ be more than 254 of them.
 
 ### Simple Tags ###
 
-1. Data block (interpreted according to corresponding content type block)
-2. Content type (ascii string like text/html)
-3. Digital signature (ASN.1 der encoded)
-4. Public key (ASN.1 der encoded)
-5. Document tag name (utf-8 string)
-6. Document tag value (utf-8 string)
-7. Document ID (256 bit hash somehow constructed unique docuement id)
-8. Version id (sequence of utf-8 characters which unicode values are
+0x1 Data block (interpreted according to corresponding content type block)
+
+0x2 Content type (ascii string like text/html)
+
+0x3 Digital signature (ASN.1 der encoded)
+
+0x4 Public key (ASN.1 der encoded)
+
+0x5 Document tag name (utf-8 string)
+
+0x6 Document tag value (utf-8 string)
+
+0x7 Document ID (256 bit hash somehow constructed unique docuement id)
+
+0x8 Version id (sequence of utf-8 characters which unicode values are
 version numbers)
-9. Part id (identifier of multimedia part within document such as
+
+0x9. Part id (identifier of multimedia part within document such as
 embedded image in html document).
 
 0xA. In reply to (other document id). There can be only one such block
@@ -98,6 +106,11 @@ key
 0x15 Initialization vector. Raw 16 bytes of AES-256-CFB initialization
 vector.
 
+0x16 Filter priority. Length 2 bytes. 0x8000 means "My local users want
+this article". When filter block is stored by peer, its prioriry is
+halved. If two peers send filters which match same article, their
+priorities are summed up.
+
 ### Compound tags ###
 
 0x41. Data block. Contains content-type, part id and data
@@ -131,6 +144,9 @@ document numbers.
 0x4a. Encrypted messag recipient block. Contains public key of recipient
 and encrypted session key block
 
+0x4b Filter block. Contains filter priority and data block with filter
+text. Content type implied.
+
 ## CrypthoAlgorithms Used ##
 
 *  Hash algorithm SHA-256
@@ -138,3 +154,10 @@ and encrypted session key block
 *  Signature algorthm ECDSA
 *  Key exchange algorithm ECDH.
 *  Symmetric encryption algorithm AES-256-CFB
+
+## Article rank computation ##
+
+Algorithm of article rank computation is to be defined yet. It should
+sort article in the approximate order of priority to send over link. 
+Priority should take into account signing date and filter priority at
+least. The newer article is the higher priority should be.
