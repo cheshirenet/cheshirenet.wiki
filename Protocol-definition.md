@@ -1,4 +1,4 @@
-== Basic protocol structure ==
+## Basic protocol structure ##
 
 Cheshirenet synchronization protocol works following way:
 
@@ -26,7 +26,7 @@ send. There can be up to three end of session packets - no more offers,
 no more acknolegements, no more documents to send. When last of those
 received, host can shutdown its receiving side of connection.
 
-== Basic message structure ==
+## Basic message structure ##
 
 *. Connection is assumed to be 8-bit clean.
 *. Zero bytes or zero unicode characters are allowed everywere unless
@@ -43,12 +43,12 @@ level.
 previous TLV blocks on the same level.
 *. Public key for the digital signature immediately follows signature.
 
-== Defined tags ==
+## Defined tags ##
 
 There are up to 16 billions possible tags. But I doubt that there would
 be more than 254 of them.
 
-=== Simple Tags ===
+### Simple Tags ###
 
 1. Data block (interpreted according to corresponding content type block)
 2. Content type (ascii string like text/html)
@@ -98,7 +98,7 @@ key
 0x15 Initialization vector. Raw 16 bytes of AES-256-CFB initialization
 vector.
 
-=== Compound tags ===
+### Compound tags ###
 
 0x41. Data block. Contains content-type, part id and data
 
@@ -131,10 +131,10 @@ document numbers.
 0x4a. Encrypted messag recipient block. Contains public key of recipient
 and encrypted session key block
 
-== CrypthoAlgorithms Used ==
+## CrypthoAlgorithms Used ##
 
-*. Hash algorithm SHA-256
-*. Public key algorithm - elliptic curve secp256k1
-*. Signature algorthm ECDSA
-*. Key exchange algorithm ECDH.
-*. Symmetric encryption algorithm AES-256-CFB
+*  Hash algorithm SHA-256
+*  Public key algorithm - elliptic curve secp256k1
+*  Signature algorthm ECDSA
+*  Key exchange algorithm ECDH.
+*  Symmetric encryption algorithm AES-256-CFB
