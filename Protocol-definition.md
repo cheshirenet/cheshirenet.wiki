@@ -26,6 +26,9 @@ send. There can be up to three end of session packets - no more offers,
 no more acknolegements, no more documents to send. When last of those
 received, host can shutdown its receiving side of connection.
 
+Filters may be stored by receiving peer and offered to its peers.
+
+
 ## Basic message structure ##
 
 *. Connection is assumed to be 8-bit clean.
@@ -50,7 +53,8 @@ be more than 254 of them.
 
 ### Simple Tags ###
 
-0x1 Data block (interpreted according to corresponding content type block)
+0x1 Data block (interpreted according to corresponding content type
+block. If context is textual, encoding is assumed to be utf-8)
 
 0x2 Content type (ascii string like text/html)
 
@@ -154,6 +158,11 @@ text. Content type implied.
 *  Signature algorthm ECDSA
 *  Key exchange algorithm ECDH.
 *  Symmetric encryption algorithm AES-256-CFB
+
+## Compression ##
+
+Compression is assumed to be handled by transport level protocol (I.e.
+TLS).
 
 ## Article rank computation ##
 
