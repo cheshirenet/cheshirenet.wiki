@@ -35,9 +35,7 @@ Filters may be stored by receiving peer and offered to its peers.
 *. Zero bytes or zero unicode characters are allowed everywere unless
 opposite is explicitely specified.
 *. Protocol messages have TLV (tag-length-value) structure.
-*. Tag and length fields are interpreted as UTF-8 characters, so can be
-as small as one bytes or as long as 7 bytes and keep up to 36 bytes of
-useful information.
+*. Tag and length fields are encoded in the way simular to [[UTF-8 as defined in RFC 2440|http://www.ietf.org/rfc/rfc2440.txt]]. In addition to the types of sequences defined in RFC 2440 (which cover values up to 2^31), two more sequences are supported: 0xFE + six continuation octets and 0xFF and seven continuation octets, so length values up to 4TB are supported.
 *. Bit 6 of tag (0x40 mask) identifies compound structure, i.e.
 structure which value is sequence of TLV structures. If tag & 0x40 is
 zero, value of the block is byte stream interpreted on application
