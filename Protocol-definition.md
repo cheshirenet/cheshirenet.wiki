@@ -3,7 +3,7 @@
 Cheshirenet synchronization protocol works following way:
 
 1. Host (first) which initiates connection, sends  "hello" message containing
-its private key.
+its public key.
 2. Host (second) which accepts connection, replies with identical hello message.
 3. First host sends block of filters, set of criteria which allows to
 select articles it is interested in.
