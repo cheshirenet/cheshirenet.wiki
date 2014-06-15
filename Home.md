@@ -16,6 +16,7 @@ Specifications to be implemented
 * [[Model]] (in Russian)
 * [[Protocol definition]] 
 * [[User identity]]
+* [[Nick computation algorithm]]
 * Software architecture
   * [[Unix]]
   * [[Android]]
