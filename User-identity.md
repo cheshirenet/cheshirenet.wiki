@@ -33,7 +33,7 @@ etc).
 ## Format of keys storage ##
 
 Typical size of userpic is 100x100 pixels. We use steganographic
-algorithm used in [[http://domnit.org/stepic/doc/|stepic]] module which
+algorithm used in [[stepic|http://domnit.org/stepic/doc/]] module which
 uses 3 pixels of RGB image to store one byte of informatnin. So, with
 100x100 image about 3Kb of info can be stored.
 
