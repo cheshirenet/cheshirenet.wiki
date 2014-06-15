@@ -15,6 +15,7 @@ Specifications to be implemented
 --------------------------------
 * [[Model]] (in Russian)
 * [[Protocol definition]] 
+* [[User identity]]
 * Software architecture
   * [[Unix]]
   * [[Android]]
