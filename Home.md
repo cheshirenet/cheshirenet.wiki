@@ -1,4 +1,4 @@
-The network without a medium is like a smile without a cat
+![Cheshire cat](http://www.gutenberg.org/files/28885/28885-h/images/p0106-image.png)The network without a medium is like a smile without a cat
 
 CheshireNet is an attempt to create information distribution network which would be able to withstand any
 natural disaster such as flood, fire, infrastructure collapse, nuclear war or oppressive government.
