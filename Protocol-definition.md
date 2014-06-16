@@ -28,6 +28,26 @@ received, host can shutdown its receiving side of connection.
 
 Filters may be stored by receiving peer and offered to its peers.
 
+## User profile synchronization ##
+
+There should be way to synchronize user profile (list of group
+subscriptions, list of seen articles) between  nodes where same user can
+work. 
+
+User profiles are stored encrypted using symmetric encryption key,
+stored along with  user signature key in the userpic, encrypted by user
+password (PBKDF2). So, device can keep several profiles for same user
+and not be able to merge them until user logs in.
+
+It is not a good idea for node to advertise which user profiles it has
+to potentially malicious node attempting to sync.
+
+So we should hide ids of real user profiles among some random ids. 
+
+But if malicious node connects with our node several times, profile real ids
+would be same, but fake random uuids would change.
+
+Threat model for profile information disclosure is yet to be defined.
 
 ## Basic message structure ##
 
@@ -106,18 +126,23 @@ decryption of encryption block would end up with correct TLV structure.
 key
 
 0x15 Initialization vector. Raw 16 bytes of AES-256-CFB initialization
-vector.
+vector
+.
 
 0x16 Filter priority. Length 2 bytes. 0x8000 means "My local users want
 this article". When filter block is stored by peer, its prioriry is
 halved. If two peers send filters which match same article, their
 priorities are summed up.
 
+0x17 Message subject. Utf-8 string
+
+0x19 UUID - 128bit integer which uniquely identifies something.
+
 ### Compound tags ###
 
 0x41. Data block. Contains content-type, part id and data
 
-0x42. Cheshirenet article. Contains document id, version id, 0 or more 
+0x42. Cheshirenet article. Contains document id, version id, subject, 0 or more 
 tags, 0 or 1 in-reply-to, 0 or more references, 0 or more quotes, 0 or
 more mentions-person, 1 or more datablock, siging time, digital signature and
 publishers key
@@ -126,13 +151,13 @@ publishers key
 than it original publisher) Contains document id, in-reply-to 0 or more
 tags, signing date, signature, signer's key
 
-0x44, Tag Contains tag name and one or more tag values.
+0x44, Tag. Contains tag name and one or more tag values.
 
 0x45. Cancel message. Contains document id, in-reply-to (id of document
 to cancel), signing time, signature, signer s key
 
 0x46. Hello message. Contains public key, size of messages which can be
-send without offer-ack protocil and time of last sinchronization with
+send without offer-ack protocol and time of last sinchronization with
 this peer if known.
 
 0x47. Article offer. Contain document-id, size and session-specific
@@ -141,13 +166,22 @@ document number
 0x48. Article acknowlegement. Contains one or more session specific
 document numbers.
 
-0x49. Encrypted message. Contains encrypted block, public key of sender and 1 or more recipient block
+0x49. Encrypted message. Contains encrypted block, public key of sender
+(typically ephemeral) and 1 or more recipient block
 
-0x4a. Encrypted messag recipient block. Contains public key of recipient
+0x4a. Encrypted messagе recipient block. Contains public key of recipient
 and encrypted session key block
 
 0x4b Filter block. Contains filter priority and data block with filter
 text. Content type implied.
+
+0x4c User profile request. Contains 1 or more UUIDs. Typically there
+should be five random-generated UUIDs of nonexistent user profiles per
+one real user profile.
+
+0x4d User profile block. Contains uuid, public key of host where this
+profile was last changed, timestamp of last change and encrypted data block.
+
 
 ## CrypthoAlgorithms Used ##
 
