@@ -11,6 +11,8 @@ Notifier app should receive events from server such as "node such-and such reque
 * uPNP implementation (available gupnp, coherence)
 * DHT implementation ??? (there are a lot of them)
 * Cryptography - use openssl libcrypto (via ctypes?)
+* GUI for tray notifier - pygtk (almost every unix system novadays has Gtk libraries and DBUS anyway)
+
 
 ## UI project ##
 
