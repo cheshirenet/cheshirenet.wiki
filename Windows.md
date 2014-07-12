@@ -1,0 +1,3 @@
+Windows implementation can use same python-based server software as [[Unix]], although this server should be wrapped into Win32 service and installer provided.
+
+Tray notifier application should be completely rewritten since windows have neither dbus nor gtk installed by default. So, we have to use some windows native IPC (named pipes?) to communicate between server and notifier and some more lightweight solution (win32ui?) to create interface.
