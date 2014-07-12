@@ -16,14 +16,14 @@ also can send its own document offers starting with highest rank.
 7. Second host sends entire articles. On this stage of the connection
 each host can send three types of protocol messages: 
 1.1 document offer
-1.2 document offer acknowlegement
+1.2 document offer acknowledgement
 1.3 document itself
 It is allowed to send unsolicited documents if its size is smaller than
 indicated in the hello message.
 
 8. When there is no more documents to offer, end of session packet is
 send. There can be up to three end of session packets - no more offers,
-no more acknolegements, no more documents to send. When last of those
+no more acknowledgements, no more documents to send. When last of those
 received, host can shutdown its receiving side of connection.
 
 Filters may be stored by receiving peer and offered to its peers.
@@ -45,7 +45,7 @@ to potentially malicious node attempting to sync.
 So we should hide ids of real user profiles among some random ids. 
 
 But if malicious node connects with our node several times, profile real ids
-would be same, but fake random uuids would change.
+would be same, but fake random UUIDs would change.
 
 Threat model for profile information disclosure is yet to be defined.
 
@@ -53,14 +53,14 @@ Threat model for profile information disclosure is yet to be defined.
 
 *. Connection is assumed to be 8-bit clean.
 *. Zero bytes or zero unicode characters are allowed everywere unless
-opposite is explicitely specified.
+opposite is explicitly specified.
 *. Protocol messages have TLV (tag-length-value) structure.
-*. Tag and length fields are encoded in the way simular to [[UTF-8 as defined in RFC 2044|http://www.ietf.org/rfc/rfc2044.txt]]. In addition to the types of sequences defined in RFC 2044 (which cover values up to 2^31), two more sequences are supported: 0xFE + six continuation octets and 0xFF and seven continuation octets, so length values up to 4TB are supported.
+*. Tag and length fields are encoded in the way similar to [[UTF-8 as defined in RFC 2044|http://www.ietf.org/rfc/rfc2044.txt]]. In addition to the types of sequences defined in RFC 2044 (which cover values up to 2^31), two more sequences are supported: 0xFE + six continuation octets and 0xFF and seven continuation octets, so length values up to 4TB are supported.
 *. Bit 6 of tag (0x40 mask) identifies compound structure, i.e.
 structure which value is sequence of TLV structures. If tag & 0x40 is
 zero, value of the block is byte stream interpreted on application
 level.
-*. If there is digital signature block, it signature appliable to all
+*. If there is digital signature block, it signature applicable to all
 previous TLV blocks on the same level.
 *. Public key for the digital signature immediately follows signature.
 
@@ -84,7 +84,7 @@ block. If context is textual, encoding is assumed to be utf-8)
 
 0x6 Document tag value (utf-8 string)
 
-0x7 Document ID (256 bit hash somehow constructed unique docuement id)
+0x7 Document ID (256 bit hash somehow constructed unique document id)
 
 0x8 Version id (sequence of utf-8 characters which unicode values are
 version numbers)
@@ -104,7 +104,7 @@ number with number of bits 8xlength.
 
 0xE Session-specific article number
 
-0xF  Mentions-person - contains 256-bit hash of person private key
+0xF  Mentions-person - contains 256-bit hash of person public key
 
 0x10 size - big endian number with 8xlength bits
 
@@ -144,7 +144,7 @@ priorities are summed up.
 
 0x42. Cheshirenet article. Contains document id, version id, subject, 0 or more 
 tags, 0 or 1 in-reply-to, 0 or more references, 0 or more quotes, 0 or
-more mentions-person, 1 or more datablock, siging time, digital signature and
+more mentions-person, 1 or more datablock, signing time, digital signature and
 publishers key
 
 0x43, "Like" (group of signed tags added to document by someone other
@@ -154,7 +154,7 @@ tags, signing date, signature, signer's key
 0x44, Tag. Contains tag name and one or more tag values.
 
 0x45. Cancel message. Contains document id, in-reply-to (id of document
-to cancel), signing time, signature, signer s key
+to cancel), signing time, signature, signer's key
 
 0x46. Hello message. Contains public key, size of messages which can be
 send without offer-ack protocol and time of last sinchronization with
