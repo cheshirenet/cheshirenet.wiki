@@ -1,3 +1,175 @@
+Cheshirenet protocol stack
+==========================
+CheshireNet protocol stack consist of following layers:
+
+1. High level cheshirenet document description. If make analogy with Network
+News, this is roughly like RFC 5537 and 5536. It describes what
+attributes cheshirenet document has, how it should be searched, stored,
+verified and propagated.
+2. Node synchroinzation protocol. It is ekivalent of RFC 4643 - it
+describes how two CheshireNet nodes should talk one with another to
+exchane information.
+3. Binary message format (equivalent of RFC 2822 which describes MIME).
+It describes exact byte layout of either CheshireNet documents or
+synchronization protocol messages. CheshireNet do not use text-based
+format on low level, because all links were 8-bit clean even before
+current millenium begins, and most of cheshirenet data blocks are
+digitally signed, so no ambiquity with end-of-lines and whitespace is
+allowed.
+
+
+Cheshirenet Documents
+=====================
+
+Cheshirenet document is a piece of information, which is digitally
+signed, has identifier which can be referenced from another document
+(thus making pool of locally stored cheshirenet documents AKA network
+fragment effectively a minuscule web).
+
+There are following types of cheshirenet documents:
+
+1. Document with content. It is basic type of document/ CheshireNet
+exists to exchange this type of documents. All other types of documents
+needed only to supplement life cycle of this documents.
+2. Tag set. If user wants to attach some metainformation to document,
+created with another user, it can create tag set, which references some
+document and sign it with his own digital signature. Tag set matches all
+the search criteria as document it refers to, and typically is propagated
+along with that document.
+3. Private message. Although CheshireNet is created to publish and
+distribute publically available imnformation, it is possible to send
+private messages. Private messages are propagated through CheshireNet
+nodes until copy of message would be delivered to the node, where
+addressee can read it. To ensure that no one but intended recipient
+could read the message, it is encrypted by recipient's public key.
+4. Delivery receipt. Once private message is read by its recipient,
+he sends a short message meanind "private message with ID so-and-so is
+read by me" signed by same key message was encrypted by. If some node
+sees that all recipients of private message have send delivery receipts, 
+it can drop original message and no more try to send it to other nodes.
+5. Filter. Filter is the search criteria which is used to indicate
+interest in particular documents. If some node recieves a filter and
+cannot find matching documents for it, it can store that filter and
+later present it to its other peers. 
+6. User preferences. User preferences document stores information about 
+filters user interested to see neweer documents matcing and documents
+which he've already seen. This document is encrypted by special key
+stored steganographically in user's userpic, but has an ID and can be
+exchangend between nodes in case there is more than one node where
+user can work interactively (i.e. user's desktop and user's mobile
+phone).
+
+Document with content
+---------------------
+
+Document with content has following *required* attributes
+
+1. Document ID - it is UUID according to [[RFC 4122|http://www.ietf.org/rfc/rfc4122.txt]]
+2. Subject - it is text string with short, human readable description of
+document.
+3. One or more content-block. Content block consist of content-type
+which specifies how content should be interpreted, content itself and
+optional block label, which allow to make hyperlink to particular part
+of content (which is neccessary, for example, if first content block is
+html with inline images, and subsequent content blocks are images)
+4. Publication date (really it is timestamp of signing operation)
+4. Digital signature (which protects all required and optional fields,
+except itself and signing public key)
+5. Signing public key. Nickname of document author is derived from this
+key by applying [[Cheshire net nikname computation algorithm]] to
+SHA-256 hash of the key.
+
+Document can also have following *optional* fields:
+
+1. Version. Document can exist in several versions. Other documents can
+link either just document UUID or specific version. 
+2. In-reply-to - UUID (or UUID+version) of document given document is
+answer to.
+3. Document References - list of UUIDs of documents which given document
+hyperlinks to.'
+4. Documents quoted - list of UUIDs of documents which given document
+quoes
+4. User references - list of SHA-256 hashes of public keys of
+Cheshirenet users, referenced by this document. If document has
+In-Reply-to field, user references should contain at least author
+(signer) of this document.
+6. List of name-values pairs can be used to search for message. In
+particular, there is Newsgroup tag which is used to subscription
+7. Expiration hint. Indicates whether this document should never become
+obsolete (as a book), or its lifespan is more like monthly magazine or
+daily newspaper. This is only a hint, and node can choose to keep 
+messages with "daily" expiration hint forever, or delete read messaes
+with "book" expiration hint as soon as someone reads them. As a rule,
+if some document with longer lifespan links document with shorter
+lifespan, nodes should treat linked document as having same lifespan
+as shorter document
+
+Tag Set
+-------
+
+Tag set has following *required* attributes
+
+1. ID
+2. In-Reply-To (ID of document tags apply yo)
+3. List of tags
+4. Publication date
+5. Signature
+6. Signer key
+
+There are no optional attributes.
+
+Private message
+---------------
+
+Private message has following required attributes:
+
+1. Id
+2. Initialization vector (16 bytes of random data)
+3. Encrypted block. It is AES-256-CFB encrypted block which contain
+gzipped cheshirenet document.
+4. Ephemeral public key.
+5. One or more recipient info block
+
+Recipient info block contains:
+1. SHA-256 hash of public key of recpient
+2. 256-byte AES-256 session key which is encrypted by ECDSA shared key
+derived from ephemeral key pair above and key pair of recipient using
+AES-256-ECB.
+
+Delivery Receipt.
+-----------------
+
+Contain UUID, in-reply-to, signing date, signature and siging key.
+
+Filter document
+--------------
+
+1. Filter expression (see [[Filter lanuage]]
+2. Filter priority (16-bit unsigned integer). Typically if node recieves
+a filter from peer and decides to store it and propagate further, it
+divides filter priority by two.
+3. Propagation flag. If node sends filter to its peer, it may set this
+flag to True, to indicate that if node have no matching documents, it is
+desirable to store this filter and ask other peers about matching
+documents.
+
+User settings
+-------------
+
+Contain UUID and encrypted data block. This block is encrypted by key
+stored steganoraphically in the userpic along with user private key
+and UUID of user settings document. 
+
+Format of the decrypted settings file should be specified in this
+document, so different interpretations could interpret user settings
+same way.
+
+It should be possible to merge two versions of settings file, but only
+after user enters password and decrypts setting encryption key.
+
+
+
+
 ## Basic protocol structure ##
 
 Cheshirenet synchronization protocol works following way:
