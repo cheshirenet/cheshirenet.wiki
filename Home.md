@@ -3,6 +3,14 @@
 CheshireNet is an attempt to create information distribution network which would be able to withstand any
 natural disaster such as flood, fire, infrastructure collapse, nuclear war or oppressive government.
 
+Discussion
+----------
+
+There is cheshirenet mailing list at [[mailto:cheshirenet@lists.wagner.pp.ru]]
+
+Send mail with any subject and body to the [[mailto:cheshirenet+subscribe@lists.wagner.pp.ru]]
+
+
 Ideas and opinions
 ------------------
 * [[CheshireNet Manifest]]
