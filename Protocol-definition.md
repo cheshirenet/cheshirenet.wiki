@@ -141,9 +141,12 @@ Delivery Receipt.
 
 Contain UUID, in-reply-to, signing date, signature and siging key.
 
+Delivery Receipt should be stored and propagated at least for one  year
+since its signing date.
+
+
 Filter document
 --------------
-
 1. Filter expression (see [[Filter lanuage]]
 2. Filter priority (16-bit unsigned integer). Typically if node recieves
 a filter from peer and decides to store it and propagate further, it
@@ -167,69 +170,112 @@ same way.
 It should be possible to merge two versions of settings file, but only
 after user enters password and decrypts setting encryption key.
 
+Message propagation guidelines
+==============================
 
+Node should accept any private messages it haven't seen before. 
+If node is very resource-constrained it can choose to not store messages
+which are not addressed to its users. 
 
+Node should always accept delivery notifications.
 
-## Basic protocol structure ##
+Node may choose to not accept public message based on any criteria or
+not propagate them to other peers.
 
-Cheshirenet synchronization protocol works following way:
+*To be continued*
 
-1. Host (first) which initiates connection, sends  "hello" message containing
-its public key.
-2. Host (second) which accepts connection, replies with identical hello message.
-3. First host sends block of filters, set of criteria which allows to
-select articles it is interested in.
-4. Second host sends its block of filters.
-5. Second host begins to send document identifiers of the articles it
-has, starting with highest rank. Each message identifier is associated
-with relatively short (32-bit) article number
-6. First host sends back numbers of articles it is interested in. It
-also can send its own document offers starting with highest rank.
-7. Second host sends entire articles. On this stage of the connection
-each host can send three types of protocol messages: 
-1.1 document offer
-1.2 document offer acknowledgement
-1.3 document itself
-It is allowed to send unsolicited documents if its size is smaller than
-indicated in the hello message.
+Node synchronization protocol
+===============================
 
-8. When there is no more documents to offer, end of session packet is
-send. There can be up to three end of session packets - no more offers,
-no more acknowledgements, no more documents to send. When last of those
-received, host can shutdown its receiving side of connection.
+All cheshirenet nodes are equal unless declared itself handicapped
+(limited bandwidth, limited storage etc)
 
-Filters may be stored by receiving peer and offered to its peers.
+Protocol is designed to be as symmetic as possbile.
 
-## User profile synchronization ##
+Protocol session contains following steps:
 
-There should be way to synchronize user profile (list of group
-subscriptions, list of seen articles) between  nodes where same user can
-work. 
+1. Node 1 establishes TCP(or TLS) connection to node 2
+2. Node 2 sends handshake message
+3. Node 1 sends its handshake message
 
-User profiles are stored encrypted using symmetric encryption key,
-stored along with  user signature key in the userpic, encrypted by user
-password (PBKDF2). So, device can keep several profiles for same user
-and not be able to merge them until user logs in.
+Now protocol enters symmetric bidirectional stage, where each node can
+send 
 
-It is not a good idea for node to advertise which user profiles it has
-to potentially malicious node attempting to sync.
+* filter
+* document offer
+* document request
+* document 
+* flow control messages
 
-So we should hide ids of real user profiles among some random ids. 
+Typically, document offer is send in reply to filter and lists
+documents matching filter, but if first filter in session doesn't
+match private messages and delivery notification, there can be
+unsolicited offer.
 
-But if malicious node connects with our node several times, profile real ids
-would be same, but fake random UUIDs would change.
+Some short documents can be send directly as a response to the filter,
+along with offer to the larger documents.
 
-Threat model for profile information disclosure is yet to be defined.
+Document requests use short session-wide identificators for document,
+provided by offer.
 
-## Basic message structure ##
+So, if node needs exactly one document with known ID, it should send a
+filter, which explicitely matches this id.  If such filter matches
+exactly one document, it is sent back regardless of the size. If there
+is more than one version, document offer is sent as it is done for
+every normal filter.
+
+Handshake message
+-----------------
+Handshake message contains following information
+
+1. Node id (node public key)
+2. Max size of filter which can be sent as one block
+3. Max size of document which can be sent without offer (unsolicited)
+4. Max size of offer 
+
+Handshake message is signed by node private key.
+
+Filter message
+--------------
+
+Contains some integer identifier (i.e. sequentual number of request in
+the session) and filter document as defined above.
+
+Offer message
+-------------
+
+Contains protocol message identifier, identifier of filter this offer is sent
+as response to, and list of documents
+
+Each entry in the document list contain 
+
+1. short (32-bit) session-unique number, 
+2. document id, 
+3. version, 
+4. date 
+5. Document type (content, tagset, private message etc)
+6. expiration field of the document (if available)
+
+Request message
+---------------
+
+Contains list of session-unique document numbers
+
+Document
+--------
+
+Send as is.
+
+Binary message format
+=====================
 
 * Connection is assumed to be 8-bit clean.
 * Zero bytes or zero unicode characters are allowed everywhere unless
 opposite is explicitly specified.
 * Protocol messages have TLV (tag-length-value) structure.
 * Tag and length fields are encoded in the way similar to [[UTF-8 as defined in RFC 2044|http://www.ietf.org/rfc/rfc2044.txt]]. In addition to the types of sequences defined in RFC 2044 (which cover values up to 2<sup>31</sup>), two more sequences are supported: 0xFE + six continuation octets and 0xFF and seven continuation octets, so length values up to 4TB are supported.
-* Bit 6 of tag (0x40 mask) identifies compound structure, i.e.
-structure which value is sequence of TLV structures. If tag & 0x40 is
+* Bit 0 of tag (0x01 mask) identifies compound structure, i.e.
+structure which value is sequence of TLV structures. If tag & 0x01 is
 zero, value of the block is byte stream interpreted on application
 level.
 * If there is digital signature block, it signature applicable to all
@@ -243,119 +289,128 @@ be more than 254 of them.
 
 ### Simple Tags ###
 
-0x1 Data block (interpreted according to corresponding content type
+0x2 Data block (interpreted according to corresponding content type
 block. If context is textual, encoding is assumed to be utf-8)
 
-0x2 Content type (ascii string like text/html)
+0x4 Content type (ascii string like text/html)
 
-0x3 Digital signature (ASN.1 der encoded)
+0x6 Digital signature (ASN.1 der encoded)
 
-0x4 Public key (ASN.1 der encoded)
+0x8 Public key (ASN.1 der encoded)
 
-0x5 Document tag name (utf-8 string)
+0xA Document tag name (utf-8 string)
 
-0x6 Document tag value (utf-8 string)
+0xC Document tag value (utf-8 string)
 
-0x7 Document ID (256 bit hash somehow constructed unique document id)
+0xE Document ID (128-bit big-endian binary representation of uuid)
 
-0x8 Version id (sequence of utf-8 characters which unicode values are
+0x10 Version id (sequence of utf-8 characters which unicode values are
 version numbers)
 
-0x9. Part id (identifier of multimedia part within document such as
+0x12. Part id (identifier of multimedia part within document such as
 embedded image in html document).
 
-0xA. In reply to (other document id). There can be only one such block
+0x14. In reply to (other document id). There can be only one such block
 per document.
 
-0xB. References (other document id). There can be several such blocks
+0x16. References (other document id). There can be several such blocks
 
-0xC. Quotes (other document id). There can be several of them
+0x18. Quotes (other document id). There can be several of them
 
-0xD Signing date ( number of seconds since epoch.) Interpreted as big endian
+0x1A Signing date ( number of seconds since epoch.) Interpreted as big endian
 number with number of bits 8×length.
 
-0xE Session-specific article number
+0x1C Session-specific article number
 
-0xF  Mentions-person - contains 256-bit hash of person public key
+0x1E  Mentions-person - contains 256-bit hash of person public key
 
-0x10 size - big endian number with 8×length bits
+0x20 size - big endian number with 8×length bits
 
-0x11 Expiration hint. Length 1 byte. Values 0 - see other document
+0x22 Expiration hint. Length 1 byte. Values 0 - see other document
 (mentioned by in-reply-to block), 1 - like newspaper (few days), 2 -
 like magazine (at leas month) 2 - like almanac (at least year), 3 - like
 book (possible indefinite), 4 - stone engraving (keep for eternity).
 
-0x12 End of session mask. Length 1 byte. Bit 0 is set if there is no
+0x24 End of session mask. Length 1 byte. Bit 0 is set if there is no
 more offers, bit 1 if there is no more acks, bit 2 if there is no more
 acknowledged or unsolicited articles to send. Bit 3 is "no more space".
 Can be sent during session to indicate that no more articles would be
 acknowledged. Send as protocol message without outer compound tag.
 
-0x13 Encrypted block.  Contains raw encrypted data. It is expected that
-decryption of encryption block would end up with correct TLV structure.
+0x26 Encrypted block.  Contains raw encrypted data. It is expected that
+decryption of encryption block would end up with gzipped TLV structure
 
-0x14 Encrypted session key. AES-256-ECB encrypted random 256-bit session
+
+0x28 Encrypted session key. AES-256-ECB encrypted random 256-bit session
 key
 
-0x15 Initialization vector. Raw 16 bytes of AES-256-CFB initialization
+0x2A Initialization vector. Raw 16 bytes of AES-256-CFB initialization
 vector
 .
 
-0x16 Filter priority. Length 2 bytes. 0x8000 means "My local users want
+0x2C Filter priority. Length 2 bytes. 0x8000 means "My local users want
 this article". When filter block is stored by peer, its priority is
 halved. If two peers send filters which match same article, their
 priorities are summed up.
 
-0x17 Message subject. Utf-8 string
+0x2E Message subject. Utf-8 string
 
-0x19 UUID - 128bit integer which uniquely identifies something.
+0x30 UUID - 128bit integer which uniquely identifies something. (i.e.
+document part id)
+
+0x32 protocol statement id - 32 bit number identifies statement within
+session. 
 
 ### Compound tags ###
 
-0x41. Data block. Contains content-type, part id and data
+0x1. Data block. Contains content-type, part id and data
 
-0x42. Cheshirenet article. Contains document id, version id, subject, 0 or more 
+0x3. Cheshirenet article. Contains document id, version id, subject, 0 or more 
 tags, 0 or 1 in-reply-to, 0 or more references, 0 or more quotes, 0 or
 more mentions-person, 1 or more datablock, signing time, digital signature and
 publishers key
 
-0x43, "Like" (group of signed tags added to document by someone other
+0x5, Tag set (group of signed tags added to document by someone other
 than it original publisher) Contains document id, in-reply-to 0 or more
 tags, signing date, signature, signer's key
 
-0x44, Tag. Contains tag name and one or more tag values.
+0x7, Tag. Contains tag name and one or more tag values.
 
-0x45. Cancel message. Contains document id, in-reply-to (id of document
+0x9. Cancel message. Contains document id, in-reply-to (id of document
 to cancel), signing time, signature, signer's key
 
-0x46. Hello message. Contains public key, size of messages which can be
+0xB. Hello message. Contains public key, size of messages which can be
 send without offer-ack protocol and time of last synchronization with
 this peer if known.
 
-0x47. Article offer. Contain document-id, size and session-specific
+0xD. Article offer. Contain document-id, size and session-specific
 document number
 
-0x48. Article acknowledgement. Contains one or more session specific
+0xF. Article acknowledgement. Contains one or more session specific
 document numbers.
 
-0x49. Encrypted message. Contains encrypted block, public key of sender
+0x11. Encrypted message. Contains encrypted block, public key of sender
 (typically ephemeral) and 1 or more recipient block
 
-0x4a. Encrypted message recipient block. Contains public key of recipient
+0x13. Encrypted message recipient block. Contains public key of recipient
 and encrypted session key block
 
-0x4b Filter block. Contains filter priority and data block with filter
+0x15 Filter block. Contains filter priority and data block with filter
 text. Content type implied.
 
-0x4c User profile request. Contains 1 or more UUIDs. Typically there
+0x17 User profile request. Contains 1 or more UUIDs. Typically there
 should be five random-generated UUIDs of nonexistent user profiles per
 one real user profile.
 
-0x4d User profile block. Contains uuid, public key of host where this
+0x19 User profile block. Contains uuid, public key of host where this
 profile was last changed, timestamp of last change and encrypted data block.
 
+Algoritms used
+==============
 
-## CryptoAlgorithms Used ##
+
+CryptoAlgorithms 
+----------------
 
 *  Hash algorithm SHA-256
 *  Public key algorithm - elliptic curve secp256k1
@@ -363,12 +418,15 @@ profile was last changed, timestamp of last change and encrypted data block.
 *  Key exchange algorithm ECDH.
 *  Symmetric encryption algorithm AES-256-CFB
 
-## Compression ##
+Compression
+-----------
 
 Compression is assumed to be handled by transport level protocol (I.e.
-TLS).
+TLS), except fior encrypted blocks, such as private messages and user
+profiles which should allways be gzipped before encryption.
 
-## Article rank computation ##
+Article rank computation
+------------------------
 
 Algorithm of article rank computation is to be defined yet. It should
 sort article in the approximate order of priority to send over link. 
