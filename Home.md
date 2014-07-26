@@ -6,7 +6,7 @@ natural disaster such as flood, fire, infrastructure collapse, nuclear war or op
 Discussion
 ----------
 
-There is cheshirenet mailing list at [[cheshirenet@lists.wagner.pp.ru|mailto:cheshirenet@lists.wagner.pp.ru]]
+There is cheshirenet mailing list at <a href="mailto:cheshirenet@lists.wagner.pp.ru">cheshirnet@lists.wagner.pp.ru</a>
 
 Send mail with any subject and body to the [[mailto:cheshirenet+subscribe@lists.wagner.pp.ru]]
 
