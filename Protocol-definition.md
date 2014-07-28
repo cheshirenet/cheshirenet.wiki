@@ -255,16 +255,45 @@ Each entry in the document list contain
 4. date 
 5. Document type (content, tagset, private message etc)
 6. expiration field of the document (if available)
+7. Document size
 
 Request message
 ---------------
 
-Contains list of session-unique document numbers
+Contains list of either session-unique document numbers or partial
+document request. 
+
+Partial document request is a sequence of session-unique document number
+and byte range. Response to partial document request is partial document
+(below)
 
 Document
 --------
 
-Send as is.
+Send as is, because its integrity is ensured twice - by format and by
+signature, and low-level forman of document is same as any other
+protocol messages/
+
+Partial document
+----------------
+
+Partial document is used if for some techinical reason big document was
+not recieved completely. This protocol feature allows to download big
+document over poor connection with several sequentual sessions.
+
+Partial document protocol message contain
+
+1. session-unique document number of document bein send
+2. byte range 
+3. raw binary data cut from original document. (send with Data Block
+tag)
+
+Partial document is not signed. Signature of the document can be
+verified only after all parts would be recieved and assembled.
+
+So, it is not recommended to request parts of the one document from
+different peers, because it would be impossible to find out which peer
+have sent corrupted part. 
 
 Binary message format
 =====================
@@ -359,7 +388,12 @@ priorities are summed up.
 document part id)
 
 0x32 protocol statement id - 32 bit number identifies statement within
-session. 
+session.
+
+0x34 byte range. Contain either one or two sequences, equivalent to
+packet length sequence. If there is only one sequence, it is interpreted
+as "from this position to the end of document", if there is two "from
+first to last".
 
 ### Compound tags ###
 
@@ -404,6 +438,8 @@ one real user profile.
 
 0x19 User profile block. Contains uuid, public key of host where this
 profile was last changed, timestamp of last change and encrypted data block.
+
+0x1A Partial document
 
 Algoritms used
 ==============
