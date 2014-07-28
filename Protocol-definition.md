@@ -6,9 +6,9 @@ CheshireNet protocol stack consist of following layers:
 News, this is roughly like RFC 5537 and 5536. It describes what
 attributes cheshirenet document has, how it should be searched, stored,
 verified and propagated.
-2. Node synchroinzation protocol. It is ekivalent of RFC 4643 - it
+2. Node synchroinzation protocol. It is equivalent of RFC 4643 - it
 describes how two CheshireNet nodes should talk one with another to
-exchane information.
+exchange information.
 3. Binary message format (equivalent of RFC 2822 which describes MIME).
 It describes exact byte layout of either CheshireNet documents or
 synchronization protocol messages. CheshireNet do not use text-based
@@ -37,13 +37,13 @@ document and sign it with his own digital signature. Tag set matches all
 the search criteria as document it refers to, and typically is propagated
 along with that document.
 3. Private message. Although CheshireNet is created to publish and
-distribute publically available imnformation, it is possible to send
+distribute publically available information, it is possible to send
 private messages. Private messages are propagated through CheshireNet
 nodes until copy of message would be delivered to the node, where
 addressee can read it. To ensure that no one but intended recipient
 could read the message, it is encrypted by recipient's public key.
 4. Delivery receipt. Once private message is read by its recipient,
-he sends a short message meanind "private message with ID so-and-so is
+he sends a short message meaning "private message with ID so-and-so is
 read by me" signed by same key message was encrypted by. If some node
 sees that all recipients of private message have send delivery receipts, 
 it can drop original message and no more try to send it to other nodes.
@@ -52,7 +52,7 @@ interest in particular documents. If some node recieves a filter and
 cannot find matching documents for it, it can store that filter and
 later present it to its other peers. 
 6. User preferences. User preferences document stores information about 
-filters user interested to see neweer documents matcing and documents
+filters user interested to see newer documents matching and documents
 which he've already seen. This document is encrypted by special key
 stored steganographically in user's userpic, but has an ID and can be
 exchangend between nodes in case there is more than one node where
@@ -110,7 +110,7 @@ Tag Set
 Tag set has following *required* attributes
 
 1. ID
-2. In-Reply-To (ID of document tags apply yo)
+2. In-Reply-To (ID of document tags apply to)
 3. List of tags
 4. Publication date
 5. Signature

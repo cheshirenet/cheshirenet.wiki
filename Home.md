@@ -8,7 +8,7 @@ Discussion
 
 There is cheshirenet mailing list at <a href="mailto:cheshirenet@lists.wagner.pp.ru">cheshirnet@lists.wagner.pp.ru</a>
 
-Send mail with any subject and body to the <a href="mailto:cheshirenet+subscribe@lists.wagner.pp.ru">cheshirenet+subscribe@lists.waner.pp.ru</a>
+Send mail with any subject and body to the <a href="mailto:cheshirenet+subscribe@lists.wagner.pp.ru">cheshirenet+subscribe@lists.wagner.pp.ru</a>
 to subscribe to the list
 
 
