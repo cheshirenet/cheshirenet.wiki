@@ -30,6 +30,9 @@ P2P Protocols
 * [[Twister]]
 * [[RetroShare]]
 * [[SAFE]]
+* [[ipfs.io]]
+* [[diaspora]]
+* [[pump.io]]
 
 Distributed VCS
 ---------------
