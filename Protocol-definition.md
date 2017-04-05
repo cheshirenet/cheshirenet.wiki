@@ -55,7 +55,7 @@ later present it to its other peers.
 filters user interested to see newer documents matching and documents
 which he've already seen. This document is encrypted by special key
 stored steganographically in user's userpic, but has an ID and can be
-exchangend between nodes in case there is more than one node where
+exchanged between nodes in case there is more than one node where
 user can work interactively (i.e. user's desktop and user's mobile
 phone).
 
@@ -88,7 +88,7 @@ answer to.
 3. Document References - list of UUIDs of documents which given document
 hyperlinks to.'
 4. Documents quoted - list of UUIDs of documents which given document
-quoes
+quotes
 4. User references - list of SHA-256 hashes of public keys of
 Cheshirenet users, referenced by this document. If document has
 In-Reply-to field, user references should contain at least author
@@ -131,15 +131,15 @@ gzipped cheshirenet document.
 5. One or more recipient info block
 
 Recipient info block contains:
-1. SHA-256 hash of public key of recpient
-2. 256-byte AES-256 session key which is encrypted by ECDSA shared key
-derived from ephemeral key pair above and key pair of recipient using
+1. SHA-256 hash of public key of recipient
+2. 256-byte AES-256 session key which is encrypted by ECDH shared key
+derived from secret key ephemeral key pair above and public key of recipient using
 AES-256-ECB.
 
 Delivery Receipt.
 -----------------
 
-Contain UUID, in-reply-to, signing date, signature and siging key.
+Contain UUID, in-reply-to, signing date, signature and signing key.
 
 Delivery Receipt should be stored and propagated at least for one  year
 since its signing date.
@@ -148,7 +148,7 @@ since its signing date.
 Filter document
 --------------
 1. Filter expression (see [[Filter lanuage]]
-2. Filter priority (16-bit unsigned integer). Typically if node recieves
+2. Filter priority (16-bit unsigned integer). Typically if node receives
 a filter from peer and decides to store it and propagate further, it
 divides filter priority by two.
 3. Propagation flag. If node sends filter to its peer, it may set this
@@ -271,25 +271,25 @@ Document
 --------
 
 Send as is, because its integrity is ensured twice - by format and by
-signature, and low-level forman of document is same as any other
-protocol messages/
+signature, and low-level format of document is same as any other
+protocol messages.
 
 Partial document
 ----------------
 
 Partial document is used if for some techinical reason big document was
-not recieved completely. This protocol feature allows to download big
-document over poor connection with several sequentual sessions.
+not received completely. This protocol feature allows to download big
+document over poor connection with several sequential sessions.
 
 Partial document protocol message contain
 
-1. session-unique document number of document bein send
+1. session-unique document number of document being send
 2. byte range 
 3. raw binary data cut from original document. (send with Data Block
 tag)
 
 Partial document is not signed. Signature of the document can be
-verified only after all parts would be recieved and assembled.
+verified only after all parts would be received and assembled.
 
 So, it is not recommended to request parts of the one document from
 different peers, because it would be impossible to find out which peer
@@ -357,7 +357,7 @@ number with number of bits 8×length.
 
 0x22 Expiration hint. Length 1 byte. Values 0 - see other document
 (mentioned by in-reply-to block), 1 - like newspaper (few days), 2 -
-like magazine (at leas month) 2 - like almanac (at least year), 3 - like
+like magazine (at least month) 2 - like almanac (at least year), 3 - like
 book (possible indefinite), 4 - stone engraving (keep for eternity).
 
 0x24 End of session mask. Length 1 byte. Bit 0 is set if there is no
@@ -458,8 +458,8 @@ Compression
 -----------
 
 Compression is assumed to be handled by transport level protocol (I.e.
-TLS), except fior encrypted blocks, such as private messages and user
-profiles which should allways be gzipped before encryption.
+TLS), except for encrypted blocks, such as private messages and user
+profiles which should always be gzipped before encryption.
 
 Article rank computation
 ------------------------
