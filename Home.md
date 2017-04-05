@@ -15,6 +15,7 @@ to subscribe to the list
 Ideas and opinions
 ------------------
 * [[CheshireNet Manifest]]
+* [[Vision]] - how it may look when implemented
 * [[Prior works]]
 * [[Brain Storm]] - various ideas which was expressed during discussion,
  but we are not sure if we are going to implement them in the core
