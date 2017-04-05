@@ -135,6 +135,38 @@ Of course if you post photos from barbecue from this identity too or
 wear badge with your cheshirnet nickname on some Sci-Fi convent, they'll
 possibly be able to incriminate you anyway.
 
+User story No 5 - Natural disaster
+==================================
+
+Suppose there is some region where internet and cellular 
+connectivity disappeared and is not expected to appear soon. 
+May be due to flooding or due to war.
+
+But people still live here and still have their notebooks mobile phones
+and wi-fi routers working. May be there even is some public transport
+which goes on regular schedule.
+
+Bus driver drives into some town which is not affected by disaster and
+syncs cheshirenet node on his mobile to some internet-connected node,
+say on bus station or nearest cafe. (It propbably would be faster to
+sync with local node than connect to internet and find nodes there).
+
+Then he drives into internet deprived area and in each village someone
+waits him with wifi routier ready to connect and sync, say local postman
+or shop keeper. Other people in the village than get news from this wifi 
+network. 
+
+Thus people stay connected to the outside world although no internet
+provider can provide them connectivity, and also can run some local
+newsgroups.
+
+People in outside world which are interested in events in this
+problematic region can also get this news, because bus driver's node
+pushes them to node in the internet-connected place where they are
+distributed further.
+
+
+
 
 
 
