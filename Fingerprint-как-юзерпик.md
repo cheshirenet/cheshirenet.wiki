@@ -37,3 +37,5 @@
   <span style="background-color: #47EFFF">47EF</span>
 </code>
 ```
+
+[Пример того, как это будет выглядеть](https://jsfiddle.net/pwgcoLdd/)
