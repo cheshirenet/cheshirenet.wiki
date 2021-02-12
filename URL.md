@@ -31,17 +31,17 @@ chn://uuid?v=list
 
 Produces list of all versions of given document ever seen by given node.
 
-Whereever uuid is mentioned above it is 128-bit [[RFC
-4122|http://www.ietf.org/rfc/rfc4122.txt]] UUID
+Whereever uuid is mentioned above it is 128-bit [RFC
+4122](http://www.ietf.org/rfc/rfc4122.txt) UUID
 in hexadecimal form.
 
 
 User link
 ---------
 
-chn:<uuid>
+    chn:\<uuid\>
 
-chn:Nickname<uuid>
+    chn:Nickname=\<uuid\>
 
 Where UUID is first 128 bits of the SHA-256 hash of user primary key.
 
