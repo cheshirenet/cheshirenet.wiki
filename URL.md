@@ -39,9 +39,9 @@ in hexadecimal form.
 User link
 ---------
 
-    chn:\<uuid\>
+    chn:<uuid>
 
-    chn:Nickname=\<uuid\>
+    chn:Nickname=<uuid>
 
 Where UUID is first 128 bits of the SHA-256 hash of user primary key.
 
